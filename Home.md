@@ -30,3 +30,5 @@ By separating grouping and type-definition namespaces we get the clear intent of
 2. Hoist the keys in the top level info of a Request Object to the value(s) in the request.
 3. Provide a swagger => yang mapping (may be a different tool; not sure yet).
 4. Support for imports of schemas (it is there but not verifiable).
+5. Support for descriptions.
+6. Validation of the approach for Choice statements.
