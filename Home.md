@@ -18,6 +18,7 @@ Type definitions are given the namespace type-definitions.  When they are used k
 By separating grouping and type-definition namespaces we get the clear intent of when one can rename the child and one cannot. For example,
 
 `"a" : { "$ref" : "#/definitions/type-definitions/definitions/foo" }` - legal! It's a typedef
+
 `"foo" : { "$ref" : "#/definitions/type-definitions/definitions/foo" }` - legal (but not wise)! It's a typedef
 
 `"a" : { "$ref" : "#/definitions/groupings/definitions/foo/bar" }` - illegal! bar is an attribute of the foo grouping
