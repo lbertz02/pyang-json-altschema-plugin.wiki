@@ -11,9 +11,32 @@ When type definitions are used the label of the attribute using the type definit
 
 The use of the type defintion "foo" in attribute "a" would appear as follows:
 
+Schema:
+`{
+ "definitions" : {
+      "type-definitions" : {
+             "definitions" : {
+                  "foo" : { "type" : "integer" }
+             }
+      }
+  },
+  "type" : "object",
+   "properties" : {
+       "datum" : { "$ref" : "#/definitions/type-definitions/definitions/foo" }
+   }
+}`
+
+Example:
+`{
+    "datum" : 91
+}`
+
 `"a" : { "$ref" : "#/definitions/type-definitions/definitions/foo" }` 
 
 # Reusable Node Groups (grouping)
+Like type definitions, grouping statements will reside under a definitions.  The path "#/definitions/groupings/definitions" is used.
+
+
 
 # Choices
 
