@@ -9,6 +9,10 @@ Type definitions will be placed under the schema path "#/definitions/type-defini
 
 When type definitions are used the label of the attribute using the type definition _may_ be different than the name of the type definition.
 
+The use of the type defintion "foo" in attribute "a" would appear as follows:
+
+`"a" : { "$ref" : "#/definitions/type-definitions/definitions/foo" }` 
+
 # Reusable Node Groups (grouping)
 
 # Choices
