@@ -12,7 +12,8 @@ When type definitions are used the label of the attribute using the type definit
 The use of the type defintion "foo" in attribute "a" would appear as follows:
 
 Schema:
-"{
+
+`{
  "definitions" : {
       "type-definitions" : {
              "definitions" : {
@@ -24,9 +25,10 @@ Schema:
    "properties" : {
        "datum" : { "$ref" : "#/definitions/type-definitions/definitions/foo" }
    }
-}"
+}`
 
 Example:
+
 `{
     "datum" : 91
 }`
