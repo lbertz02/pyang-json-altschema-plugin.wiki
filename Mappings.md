@@ -38,7 +38,49 @@ Example:
 # Reusable Node Groups (grouping)
 Like type definitions, grouping statements will reside under a definitions.  The path "#/definitions/groupings/definitions" is used.
 
+NOTE - To be updated in next software release
+```
+{
+    "definitions": {
+        "fooSchema": {
+            "properties": {
+                "foo1": {"type": "number"},
+                "foo2": {"type": "boolean"}
+            },
+            "required": [ "foo1", "foo2" ]
+        },
+        "barSchema": {
+            "properties": {
+                "bar1": {"type": "integer"},
+                "bar2": {"type": "integer"}
+            },
+            "required" : [ "bar1", "bar2" ]
+        },
+    "Example" : {
+       "type" : "object",
+       "allOf" : [
+            { "$ref" : "#/definitions/fooSchema" },
+            { "$ref" : "#/definitions/barSchema" }
+       ]
+    }
+    },
+    "properties" : {
+       "Ex" : { "$ref" : "#/definitions/Example" }
+     }
+}
+```
 
+with example 
+```
+{
+   "Ex" : {
+       "foo1" : 123,
+       "bar1" : 456,
+       "foo2" : true,
+       "bar2" : 789
+    }
+}
+```
 
 # Choices
 
