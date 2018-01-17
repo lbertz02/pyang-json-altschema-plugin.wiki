@@ -11,6 +11,12 @@ When type definitions are used the label of the attribute using the type definit
 
 The use of the type defintion "foo" in attribute "a" would appear as follows:
 
+```
+typedef foo {
+   type integer;
+}
+```
+
 Schema:
 ```
 {
