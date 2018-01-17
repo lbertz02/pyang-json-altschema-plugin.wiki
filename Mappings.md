@@ -34,7 +34,6 @@ Example:
     "datum" : 91
 }
 ```
-
 # Reusable Node Groups (grouping)
 Like type definitions, grouping statements will reside under a definitions.  The path "#/definitions/groupings/definitions" is used.
 
@@ -81,9 +80,197 @@ with example
     }
 }
 ```
-
 # Choices
+The Choice statement does permit properties with the same to appear in different Case statements because it represents alternatives (Choice statements), only one of which may be present.  This is not a concern when all Case statements have a required attribute.  However, when one of the Case statements does not require an attribute it is possible to validate against the Case when no properties in any Case statements are present.  Case statements MAY allow additional properties to be present as well.   
 
+Swagger 3.0 does not support propetryNames nor patternProperties.  Thus, JSON Schema translation MUST NOT include those keywords.
+
+The strategy applied is to leverage the "not" keyword and a "required" property that includes in a Case statement the names of all properties in all other Case statements in the Choice.
+
+The following example is provided 
+```
+choice choice1 {
+   mandatory true;
+   case a {
+     leaf a {
+        type string;
+     }
+   }
+   case b {
+     leaf b {
+        type string;
+     }
+   }        
+}
+```
+with the corresponding JSON Schema (using only accepted Swagger 3.0 keywords)
+```
+{
+    "definitions" : {
+       "choice1" : {
+         "oneOf" : [{
+             "properties" : {
+                 "a" : { "type" : "string" }
+             },
+             "not" : { "required" : [ "b" ] }
+         }, { 
+             "properties" : {
+                  "b" : { "type" : "string" }
+              },
+             "not" : { "required" : [ "a" ] }
+         }]
+       },
+       "y" : {
+           "type" : "object",
+           "$ref" : "#/definitions/choice1"
+       }
+     },
+     "type" : "object",
+     "properties" : {
+         "ChoiceExample" : { "$ref" : "#/definitions/y"  }
+     },
+    "required" : [ "ChoiceExample" ]
+}
+```
+
+where the following are valid
+```
+{
+  "ChoiceExample" : {
+       "a" : "456"
+   }
+}
+
+{
+  "ChoiceExample" : {
+       "b" : "123"
+   }
+}
+```
+The following fails because it is not the correct data type for "b"
+```
+{
+  "ChoiceExample" : {
+       "b" : 123
+   }
+}
+```
+The following fails because it contains both Case values
+```
+{
+  "ChoiceExample" : {
+       "b" : "123",
+       "a" : "456"
+   }
+}
+```
+The following is invalid because it evaluates to both case a and case b.
+```
+{
+  "ChoiceExample" : {
+   }
+}
+```
+
+If the Choice statement is not mandatory, it is defined as two nested "oneOf" statements.
+```
+...
+     "oneOf" : [ {
+             "properties" : { }
+      } , {
+         "oneOf" : [{
+             "properties" : {
+                 "a" : { "type" : "string" }
+             },
+             "not" : { "required" : [ "b" ] }
+         }, { 
+             "properties" : {
+                  "b" : { "type" : "string" }
+              },
+             "not" : { "required" : [ "a" ] }
+        } ] 
+     } ]
+...
+```
+in which case the empty object evaluates to true
+```
+{
+  "ChoiceExample" : {
+   }
+}
+```
+If the default statement is used, a nested "oneOf" statement is used with the default Case being in the first oneOf schema and the second schema is comprised of an "oneOf" for all Case values that are not the default and an "anyOf".  The "anyOf" contains the required attributes for each Case or, if none are present, it contains a list of required statements that contains each individual item in the Case statement.  
+
+minProperties is not used as Choice could be part of a larger object.  
+
+For the provided YANG
+```
+choice choice1 {
+   default "c";
+   case a {
+     leaf a {
+        type string;
+     }
+   }
+   case b {
+     leaf b {
+        type string;
+     };
+     leaf d {
+        mandatory true;
+        type integer;
+     }
+   }  
+   case c {
+     leaf c {
+        type string;
+     }
+   }      
+}
+```
+
+The following JSON Schema is created
+
+```
+{
+    "definitions" : {
+       "choice1" : {
+
+         "oneOf" : [ {
+             "properties" : {
+                 "c" : { "type" : "string" }
+             },
+             "not" : { "required" : [ "a", "b" ] }
+         } , {
+         "anyOf" : [
+             { "required" : [ "a" ] },
+             { "required" : [ "d" ]}
+         ],
+         "oneOf" : [{
+             "properties" : {
+                 "a" : { "type" : "string" }
+             },
+             "not" : { "required" : [ "b", "c" ] }
+         }, { 
+             "properties" : {
+                  "b" : { "type" : "string" },
+                  "d" : { "type" : "integer" }
+              },
+              "required" : [ "d" ] 
+        } ] } ]
+       },
+       "y" : {
+           "type" : "object",
+           "$ref" : "#/definitions/choice1"
+       }
+     },
+     "type" : "object",
+     "properties" : {
+         "ChoiceExample" : { "$ref" : "#/definitions/y"  }
+     },
+    "required" : [ "ChoiceExample" ]
+}
+```
 # Extending Data Models (augment)
 
 # Operation Definitions
