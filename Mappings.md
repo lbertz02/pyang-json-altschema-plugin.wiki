@@ -9,15 +9,16 @@ Type definitions will be placed under the schema path "#/definitions/type-defini
 
 When type definitions are used the label of the attribute using the type definition _may_ be different than the name of the type definition.
 
-The use of the type defintion "foo" in attribute "a" would appear as follows:
+The use of the type definition "foo" in attribute "a" would appear as follows:
 
+YANG
 ```
 typedef foo {
    type integer;
 }
 ```
 
-Schema:
+JSON Schema (using only accepted Swagger 3.0 keywords)
 ```
 {
  "definitions" : {
@@ -34,7 +35,7 @@ Schema:
 }
 ```
 
-Example:
+Example
 ```
 {
     "datum" : 91
@@ -44,6 +45,36 @@ Example:
 Like type definitions, grouping statements will reside under a definitions.  The path "#/definitions/groupings/definitions" is used.
 
 NOTE - To be updated in next software release
+YANG
+```
+grouping fooSchema {
+    leaf foo1 {
+      mandatory true; 
+      type integer; 
+    }
+    leaf foo2 { 
+      mandatory true;
+      type boolean; 
+    }
+}
+grouping barSchema {
+     leaf bar1 {
+      mandatory true; 
+      type integer; 
+    }
+    leaf bar2 { 
+      mandatory true;
+      type integer; 
+    }
+}
+
+container Example {
+    uses fooSchema;
+    uses barSchema;
+}
+```
+
+JSON Schema (using only accepted Swagger 3.0 keywords)
 ```
 {
     "definitions": {
@@ -75,7 +106,7 @@ NOTE - To be updated in next software release
 }
 ```
 
-with example 
+Example
 ```
 {
    "Ex" : {
@@ -93,7 +124,9 @@ Swagger 3.0 does not support propetryNames nor patternProperties.  Thus, JSON Sc
 
 The strategy applied is to leverage the "not" keyword and a "required" property that includes in a Case statement the names of all properties in all other Case statements in the Choice.
 
-The following example is provided 
+The follow example is provided.
+
+YANG
 ```
 choice choice1 {
    mandatory true;
@@ -109,7 +142,8 @@ choice choice1 {
    }        
 }
 ```
-with the corresponding JSON Schema (using only accepted Swagger 3.0 keywords)
+
+JSON Schema (using only accepted Swagger 3.0 keywords)
 ```
 {
     "definitions" : {
@@ -139,7 +173,7 @@ with the corresponding JSON Schema (using only accepted Swagger 3.0 keywords)
 }
 ```
 
-where the following are valid
+Examples
 ```
 {
   "ChoiceExample" : {
@@ -179,6 +213,8 @@ The following is invalid because it evaluates to both case a and case b.
 ```
 
 If the Choice statement is not mandatory, it is defined as two nested "oneOf" statements.
+
+JSON Schema (using only accepted Swagger 3.0 keywords)
 ```
 ...
      "oneOf" : [ {
@@ -209,7 +245,7 @@ If the default statement is used, a nested "oneOf" statement is used with the de
 
 minProperties is not used as Choice could be part of a larger object.  
 
-For the provided YANG
+YANG
 ```
 choice choice1 {
    default "c";
@@ -235,13 +271,11 @@ choice choice1 {
 }
 ```
 
-The following JSON Schema is created
-
+JSON Schema (using only accepted Swagger 3.0 keywords)
 ```
 {
     "definitions" : {
        "choice1" : {
-
          "oneOf" : [ {
              "properties" : {
                  "c" : { "type" : "string" }
