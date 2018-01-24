@@ -1,6 +1,18 @@
 This page represents work for mapping the concepts used in YANG to JSON schema and Swagger.  If there is a distinct difference in the end result of the mappings between YANG => JSON schema and YANG => Swagger it will be called out.
 
-# Built-In Types
+# Trivially Mapped Types
+
+## Built-In Types
+
+## Container Statement
+
+## Leaf Statement
+
+## Leaf-list Statement
+
+## Anydata Statement
+
+## Anyxml Statment
 
 # Derived Types (typedef)
 The type definition is intended to be reused.  In JSON Schema, the "definitions" sub-schema provides support for reusable schema elements.  As type definitions _may_ be used by Choices and Grouping statements, they are placed as before them in the schema document.
@@ -41,7 +53,7 @@ Example
     "datum" : 91
 }
 ```
-# Reusable Node Groups (grouping)
+# Reusable Node Groups (grouping and uses statements)
 Like type definitions, grouping statements will reside under a definitions.  The path "#/definitions/groupings/definitions" is used.
 
 NOTE - To be updated in next software release
@@ -314,6 +326,13 @@ JSON Schema (using only accepted Swagger 3.0 keywords)
 # Extending Data Models (augment)
 The body of each augment is mapped similar to a grouping. The target (argument) of the augment then has the properties added to it (similar to the grouping strategy).   This creates a new version of the object.  Versioning is handled by the Swagger 3.0 guidance on [Inheritance and Polymorphism](https://swagger.io/docs/specification/data-models/inheritance-and-polymorphism/).
 
-# Operation Definitions
+# Operation Definitions (rpc)
 
-# Notification Definitions
+# Notification Definitions (notifications)
+
+# Miscellaneous Statements
+## action
+
+## identity 
+
+## extension
