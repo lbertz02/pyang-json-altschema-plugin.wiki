@@ -2,6 +2,12 @@ This page represents work for mapping the concepts used in YANG to JSON schema a
 
 # Trivially Mapped Types
 
+| YANG Entity      | Swagger 3.0 Entity Path                                                        |
+|------------------|--------------------------------------------------------------------------------|
+| operation output | Response Object.Content Entry[key = "application/json"].Media Object.Schema    |
+|                  |                                                                                |
+|                  |                                                                                |
+
 ## Built-In Types
 
 ## Container Statement
