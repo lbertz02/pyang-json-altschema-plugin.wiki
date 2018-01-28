@@ -500,7 +500,7 @@ This is a string with the value "contentEncoding": "base64" added.
 ## leafref
 This is a string with the value "contentEncoding": "xpath" added.
 
-NOTE - The "require-instance" substatement is not currently enforced.  (TODO)
+NOTE - The "require-instance" substatement is not currently enforced.
 
 ## identityref
 The identityref is a string mapped with a pattern according to the identity mapping (see above).
