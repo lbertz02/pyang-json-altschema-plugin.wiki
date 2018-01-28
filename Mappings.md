@@ -1,7 +1,6 @@
 This page represents work for mapping the concepts used in YANG to JSON schema and Swagger.  If there is a distinct difference in the end result of the mappings between YANG => JSON schema and YANG => Swagger it will be called out.
 
 # Trivially Mapped Types
-
 ## Common Attributes
 The following attributes are common to YANG, JSON Schema and Swagger.  Their mapping is considered to be direct and not discussed further.
 
@@ -13,6 +12,18 @@ NOTE 1 - Although the Tags Object has the attributed listed as 'externalDocs' it
 
 ## if-feature mapping
 If a YANG entity is not supported by the Server the information should not be present in the appropriately mapped entity.  This is straight forward for operations but can be problematic for Schema Objects.   The generator will assume all feature support.  Further study is required on a more helpful mapping. 
+
+## Container Statement
+A Container is always mapped as a Schema Object
+
+## Leaf Statement
+A Leaf is mapped as an Object IF the type is not a simple, direct mapping.
+
+## Leaf-list Statement
+A leaf list is mapped as a JSON Schema list with the array item referencing the type.
+
+## List Statement
+A leaf list is mapped as a JSON Schema list with the array item referencing a Schema Object.
 
 ## RPC entity information and substatements
 
@@ -28,21 +39,14 @@ If a YANG entity is not supported by the Server the information should not be pr
 | status      | Operation.deprecated                                                                |
 | typedef     | Resides in path "definitions/rpc_<rpc_name>"                                        |
 
-
-
-
-
 ## Built-In Types
-
-## Container Statement
-
-## Leaf Statement
-
-## Leaf-list Statement
+TODO
 
 ## Anydata Statement
+There is no direct equivalent to this extension mechanism in Swagger.  Rather a new version of the API / Schema is required.   
 
 ## Anyxml Statment
+Anydata is recommended for use.  Anyxml is not supported.
 
 # Derived Types (typedef)
 The type definition is intended to be reused.  In JSON Schema, the "definitions" sub-schema provides support for reusable schema elements.  As type definitions _may_ be used by Choices and Grouping statements, they are placed as before them in the schema document.
@@ -356,18 +360,10 @@ JSON Schema (using only accepted Swagger 3.0 keywords)
 # Extending Data Models (augment)
 The body of each augment is mapped similar to a grouping. The target (argument) of the augment then has the properties added to it (similar to the grouping strategy).   This creates a new version of the object.  Versioning is handled by the Swagger 3.0 guidance on [Inheritance and Polymorphism](https://swagger.io/docs/specification/data-models/inheritance-and-polymorphism/).
 
-# Operation Definitions (rpc)
-## input
+# action Statement
 
+# notification Statement
 
-## output
+# identity Statement
 
-
-# Notification Definitions (notifications)
-
-# Miscellaneous Statements
-## action
-
-## identity 
-
-## extension
+# extension Statement
