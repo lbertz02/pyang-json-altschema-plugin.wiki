@@ -381,4 +381,4 @@ TODO
 TODO
 
 # extension Statement
-TODO
+extension statements are not supported in the mapping.
