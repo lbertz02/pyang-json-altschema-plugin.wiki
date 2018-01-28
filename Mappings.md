@@ -2,11 +2,28 @@ This page represents work for mapping the concepts used in YANG to JSON schema a
 
 # Trivially Mapped Types
 
-| YANG Entity      | Swagger 3.0 Entity Path                                                        |
-|------------------|--------------------------------------------------------------------------------|
-| operation output | Response Object.Content Entry[key = "application/json"].Media Object.Schema    |
-|                  |                                                                                |
-|                  |                                                                                |
+## Common Attributes
+The following attributes are common to YANG, JSON Schema and Swagger.  Their mapping is considered to be direct and not discussed further.
+
+* description
+
+## RPC entity information and substatements
+
+| RPC Entity / Substatement | Swagger 3.0 Entity Path                                               |
+|---------------------------|-----------------------------------------------------------------------|
+| rpc name    | Operation.operation                                                                 |
+| description | Operation.description                                                               |
+| grouping    | Resides in path "definitions/rpc_<rpc_name>"                                        |
+| if-feature  | TODO                                       |
+| rpc output  | Operation.Response Object.Content[key = "application/json"].Media Object.Schema     |
+| rpc input   | Operation.Request Body Object.Content[key = "application/json"].Media Object.Schema |
+| reference  | TODO                                       |
+| status  | TODO                                       |
+| typedef     | Resides in path "definitions/rpc_<rpc_name>"                                        |
+
+
+
+
 
 ## Built-In Types
 
