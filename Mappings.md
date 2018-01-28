@@ -442,7 +442,9 @@ This is a direct mapping to JSON Schema.
 TODO
 
 ## bits
-TODO
+This is a string with the value "pattern": "[01]{n}" where n is the max position. 
+
+The value / position information is added to the description. 
 
 ## binary
 This is a string with the value "contentEncoding": "base64" added.
