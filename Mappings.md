@@ -448,13 +448,21 @@ TODO
 This is a string with the value "contentEncoding": "base64" added.
 
 ## leafref
+This is a string with the value "contentEncoding": "xpath" added.
+
+NOTE - The "require-instance" substatement is not currently enforced.  (TODO)
 
 ## identityref
+The identityref is a string mapped with a pattern according to the identity mapping (see above).
+
+## empty
+This is treated as an empty object in JSON Schema.
 
 ## union
 This is equivalent to a JSON Schema "oneOf" schema.
 
 ## instance-identiifer
+This is a string with the value "contentEncoding": "xpath" added.
 
 # extension Statement
 extension statements are not supported in the mapping.
