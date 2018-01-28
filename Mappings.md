@@ -439,7 +439,55 @@ This is a direct mapping to JSON Schema.
 This is a direct mapping to JSON Schema.
 
 ## enumeration
-TODO
+Three strategies exist for mapping label=>integer enumerations:
+* label mapping - the labels are sent over the wire.  Integer mappings are provided in the descriptions.
+* integer mapping - integers are sent over the wire. Label mappings are provided in the descriptions.
+* hybrid mapping - a "oneOf" sub schema is used to provide both options.  Mappings are provided in the descriptions.
+
+Unfortunately, the mapping between types can only be provided in the descriptions.  The label is provided first and integer is surrounded by ().  It is printed in order of appearance.  When an integer value has be automatically added it is delimited by []
+
+YANG
+```
+ leaf myenum {
+       type enumeration {
+         enum zero;
+         enum one;
+         enum seven {
+           value 7;
+         }
+       }
+     }
+```  
+is mapped as follows:
+```
+# Strategy 1
+"myenum" : {
+   "description" : "zero[0], one[1], seven(7)."
+   "type" : "string",
+   "enum" : [ "zero", "one", "seven" ]
+}
+
+# Strategy 2
+"myenum" : {
+   "description" : "zero[0], one[1], seven(7)."
+   "type" : "integer",
+   "enum" : [ 0, 1, 7 ]
+}
+
+# Strategy 3
+"myenum" : {
+   "description" : "zero[0], one[1], seven(7)."
+   "oneOf" : [ {
+      "type" : "string",
+      "enum" : [ "zero", "one", "seven" ]
+    }, {
+      "type" : "integer",
+      "enum" : [ 0, 1, 7 ]
+   } ]
+}
+
+```
+
 
 ## bits
 This is a string with the value "pattern": "[01]{n}" where n is the max position. 
