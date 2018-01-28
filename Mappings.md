@@ -407,25 +407,31 @@ JSON Schema
    }
 }
 ```
-
-
 # Built-In Types
 ## Integer Types
 
 | Type   | JSON Schema Type | Definition                                              |
 |--------|------------------|---------------------------------------------------------|
-| int8   | number           |  { "type":"number", "minimum"=-128, "maximum"=127 }     |
-| int16  | number           |  { "type":"number", "minimum"=-32768, "maximum"=32767 }     |
-| int32  | number           |  { "type":"number", "minimum"=-2147483648, "maximum"=2147483647 }     |
-| int64  | number           |  { "type":"number", "minimum"=-9223372036854775808, "maximum"=9223372036854775807 }     |
-| uint8  | number           |  { "type":"number", "minimum"=0, "maximum"=255 }     |
-| uint16 | number           |  { "type":"number", "minimum"=0, "maximum"=65535 }     |
-| uint32 | number           |  { "type":"number", "minimum"=0, "maximum"=4294967295 }     |
-| uint64 | number           |  { "type":"number", "minimum"=0, "maximum"=18446744073709551615 }     |
+| int8   | integer          |  { "type":"number", "minimum"=-128, "maximum"=127 }     |
+| int16  | integer          |  { "type":"number", "minimum"=-32768, "maximum"=32767 }     |
+| int32  | integer          |  { "type":"number", "minimum"=-2147483648, "maximum"=2147483647 }     |
+| int64  | integer          |  { "type":"number", "minimum"=-9223372036854775808, "maximum"=9223372036854775807 }     |
+| uint8  | integer          |  { "type":"number", "minimum"=0, "maximum"=255 }     |
+| uint16 | integer          |  { "type":"number", "minimum"=0, "maximum"=65535 }     |
+| uint32 | integer          |  { "type":"number", "minimum"=0, "maximum"=4294967295 }     |
+| uint64 | integer          |  { "type":"number", "minimum"=0, "maximum"=18446744073709551615 }     |
 
 ## decimal64
-TODO
-
+The following type definition is used.
+```
+{ 
+  "type" : "object",
+  "properties" : [
+    "value" : {  "type":"integer", "minimum"=-9223372036854775808, "maximum"=9223372036854775807 },
+    "fraction" : { "type":"integer", "minimum"=0, "maximum"=18 }
+  ]
+}
+```
 ## string 
 This is a direct mapping to JSON Schema.
 
@@ -436,8 +442,10 @@ This is a direct mapping to JSON Schema.
 TODO
 
 ## bits
+TODO
 
 ## binary
+This is a string with the value "contentEncoding": "base64" added.
 
 ## leafref
 
