@@ -6,6 +6,7 @@ This page represents work for mapping the concepts used in YANG to JSON schema a
 The following attributes are common to YANG, JSON Schema and Swagger.  Their mapping is considered to be direct and not discussed further.
 
 * description
+* status - Maps to deprecated.  The value is NOT included in the specific schema version when the status is obsolete. A prior version of the API MUST have marked 'deprecated = true'.   
 
 ## RPC entity information and substatements
 
@@ -17,8 +18,8 @@ The following attributes are common to YANG, JSON Schema and Swagger.  Their map
 | if-feature  | TODO                                       |
 | rpc output  | Operation.Response Object.Content[key = "application/json"].Media Object.Schema     |
 | rpc input   | Operation.Request Body Object.Content[key = "application/json"].Media Object.Schema |
-| reference  | TODO                                       |
-| status  | TODO                                       |
+| reference   | TODO                                       |
+| status      | Operation.deprecated                                                                |
 | typedef     | Resides in path "definitions/rpc_<rpc_name>"                                        |
 
 
