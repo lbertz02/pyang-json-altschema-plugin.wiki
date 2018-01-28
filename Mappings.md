@@ -375,7 +375,11 @@ The body of each augment is mapped similar to a grouping. The target (argument) 
 action statements are mapped in a manner similar to RPC statements.  However, they also appear in a distinct node path that MUST be mapped as part of the Swagger Operation Path (see Node Paths).
 
 # notification Statement
-TODO
+The substatements of a notification is mapped as a Schema object. 
+
+If the notification appears as in the top level of a tree it is an Operation.  How subscription occurs is not supported by this mapping (TODO).
+
+If the notification appears under node in the YANG tree, it is a Call back to an Operation on the node.  If there is no operation defined a simple operation with no input or value is created and the Callback(s) are defined. 
 
 # identity Statement
 TODO
