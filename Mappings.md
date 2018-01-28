@@ -382,7 +382,34 @@ If the notification appears as in the top level of a tree it is an Operation.  H
 If the notification appears under node in the YANG tree, it is a Call back to an Operation on the node.  If there is no operation defined a simple operation with no input or value is created and the Callback(s) are defined. 
 
 # identity Statement
-TODO
+The base path of an identity is defined as the concatenation of separator and the base path of the identity it is derived from, i.e. the list of all ancestor identities, the '/' separator and identity's name.
+
+For example,
+```
+module x { 
+...
+identity foo { } // Base path "/x:foo"
+identity bar {
+   base "foo";
+}  // Base path "/x:foo/x:bar"
+...
+```
+
+The JSON Schema for an identity is a string that contains a pattern which enforces an identity string to contain the same base path at the beginning of the string.  The module name is always added (separated by a ':').
+
+JSON Schema
+```
+"definitions" : {
+  "foo" : {
+      "type" : "string",
+      "pattern" : "^/x:foo[/.*]"
+   },
+   "bar" : {
+      "type" : "string",
+      "pattern" : "^/x:foo/x:bar[/.*]"      
+   }
+}
+```
 
 # extension Statement
 extension statements are not supported in the mapping.
