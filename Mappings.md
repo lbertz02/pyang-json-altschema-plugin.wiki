@@ -7,6 +7,12 @@ The following attributes are common to YANG, JSON Schema and Swagger.  Their map
 
 * description
 * status - Maps to deprecated.  The value is NOT included in the specific schema version when the status is obsolete. A prior version of the API MUST have marked 'deprecated = true'.   
+* reference - When the entity contains an External Documentation Object the information is placed there.  If not present and the entity supports Tags a Tag with name = "references", description = "Reference(s)." and the External Doc Reference is included (SEE NOTE 1).
+
+NOTE 1 - Although the Tags Object has the attributed listed as 'externalDocs' it does not appear to a be a list but rather a single value. 
+
+## if-feature mapping
+If a YANG entity is not supported by the Server the information should not be present in the appropriately mapped entity.  This is straight forward for operations but can be problematic for Schema Objects.   The generator will assume all feature support.  Further study is required on a more helpful mapping. 
 
 ## RPC entity information and substatements
 
@@ -15,10 +21,10 @@ The following attributes are common to YANG, JSON Schema and Swagger.  Their map
 | rpc name    | Operation.operation                                                                 |
 | description | Operation.description                                                               |
 | grouping    | Resides in path "definitions/rpc_<rpc_name>"                                        |
-| if-feature  | TODO                                       |
+| if-feature  | See if-feature mapping                                                              |
 | rpc output  | Operation.Response Object.Content[key = "application/json"].Media Object.Schema     |
 | rpc input   | Operation.Request Body Object.Content[key = "application/json"].Media Object.Schema |
-| reference   | TODO                                       |
+| reference   | Operation.externalDocs                                                              |
 | status      | Operation.deprecated                                                                |
 | typedef     | Resides in path "definitions/rpc_<rpc_name>"                                        |
 
