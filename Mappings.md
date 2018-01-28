@@ -1,6 +1,6 @@
 This page represents work for mapping the concepts used in YANG to JSON schema and Swagger.  If there is a distinct difference in the end result of the mappings between YANG => JSON schema and YANG => Swagger it will be called out.
 
-# Trivially Mapped Types
+# Commonly Mapped Information
 ## Common Attributes
 The following attributes are common to YANG, JSON Schema and Swagger.  Their mapping is considered to be direct and not discussed further.
 
@@ -25,20 +25,6 @@ A leaf list is mapped as a JSON Schema list with the array item referencing the 
 ## List Statement
 A leaf list is mapped as a JSON Schema list with the array item referencing a Schema Object.
 
-## RPC entity information and substatements
-
-| RPC Entity / Substatement | Swagger 3.0 Entity Path                                               |
-|---------------------------|-----------------------------------------------------------------------|
-| rpc name    | Operation.operation                                                                 |
-| description | Operation.description                                                               |
-| grouping    | Resides in path "definitions/rpc_<rpc_name>"                                        |
-| if-feature  | See if-feature mapping                                                              |
-| rpc output  | Operation.Response Object.Content[key = "application/json"].Media Object.Schema     |
-| rpc input   | Operation.Request Body Object.Content[key = "application/json"].Media Object.Schema |
-| reference   | Operation.externalDocs                                                              |
-| status      | Operation.deprecated                                                                |
-| typedef     | Resides in path "definitions/rpc_<rpc_name>"                                        |
-
 ## Built-In Types
 TODO
 
@@ -47,6 +33,17 @@ There is no direct equivalent to this extension mechanism in Swagger.  Rather a 
 
 ## Anyxml Statment
 Anydata is recommended for use.  Anyxml is not supported.
+
+# Node Paths
+In YANG, data nodes are identified by absolute XPATH expressions or, for RestConf are identified using a URI-encoded path expression - see Section 3.5.3 of [RFC 8040](https://tools.ietf.org/html/rfc8040#page-22).
+
+The following transformation is applied:
+1.  The ':' in an api-identifer is replaced with an underscore.
+2.  If a list-instance per Section 3.5.3.1 of [RFC 8040](https://tools.ietf.org/html/rfc8040#page-22) is present,
+a. The '/' separator replaces the '=' value.
+b. The list-item it is surrounded by the path templating {} delimiters. 
+
+NOTE - It is unclear in the Swagger definition that multi-valued lists are permitted in Path Templating.  
 
 # Derived Types (typedef)
 The type definition is intended to be reused.  In JSON Schema, the "definitions" sub-schema provides support for reusable schema elements.  As type definitions _may_ be used by Choices and Grouping statements, they are placed as before them in the schema document.
@@ -357,11 +354,25 @@ JSON Schema (using only accepted Swagger 3.0 keywords)
     "required" : [ "ChoiceExample" ]
 }
 ```
+# RPC entity information and substatements
+
+| RPC Entity / Substatement | Swagger 3.0 Entity Path                                               |
+|---------------------------|-----------------------------------------------------------------------|
+| rpc name    | Operation.operation                                                                 |
+| description | Operation.description                                                               |
+| grouping    | Resides in path "definitions/rpc_<rpc_name>"                                        |
+| if-feature  | See if-feature mapping                                                              |
+| rpc output  | Operation.Response Object.Content[key = "application/json"].Media Object.Schema     |
+| rpc input   | Operation.Request Body Object.Content[key = "application/json"].Media Object.Schema |
+| reference   | Operation.externalDocs                                                              |
+| status      | Operation.deprecated                                                                |
+| typedef     | Resides in path "definitions/rpc_<rpc_name>"                                        |
+
 # Extending Data Models (augment)
 The body of each augment is mapped similar to a grouping. The target (argument) of the augment then has the properties added to it (similar to the grouping strategy).   This creates a new version of the object.  Versioning is handled by the Swagger 3.0 guidance on [Inheritance and Polymorphism](https://swagger.io/docs/specification/data-models/inheritance-and-polymorphism/).
 
 # action Statement
-TODO
+action statements are mapped in a manner similar to RPC statements.  However, they also appear in a distinct node path that MUST be mapped as part of the Swagger Operation Path (see Node Paths).
 
 # notification Statement
 TODO
